@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder - Create Resume</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/builder.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="builder-container">
+        <!-- Builder Header -->
+        <header class="builder-header">
+            <div class="header-left">
+                <button class="back-btn" onclick="window.location.href='/'">
+                    <i data-lucide="arrow-left"></i>
+                    Back to Dashboard
+                </button>
+                <div class="resume-info">
+                    <input type="text" id="resume-name" class="resume-name-input" placeholder="Resume Name">
+                    <span class="document-type-badge" id="document-type">Resume</span>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <button class="btn btn-secondary" id="save-btn">
+                    <i data-lucide="save"></i>
+                    Save
+                </button>
+                <button class="btn btn-secondary" id="preview-btn">
+                    <i data-lucide="eye"></i>
+                    Preview
+                </button>
+                <button class="btn btn-primary" id="export-btn">
+                    <i data-lucide="download"></i>
+                    Export
+                </button>
+            </div>
+        </header>
+
+        <div class="builder-main">
+            <!-- Sidebar with sections -->
+            <aside class="builder-sidebar">
+                <div class="sections-list">
+                    <h3>Sections</h3>
+                    <div class="section-item active" data-section="personal">
+                        <i data-lucide="user"></i>
+                        <span>Personal Info</span>
+                    </div>
+                    <div class="section-item" data-section="education">
+                        <i data-lucide="graduation-cap"></i>
+                        <span>Education</span>
+                    </div>
+                    <div class="section-item" data-section="experience">
+                        <i data-lucide="briefcase"></i>
+                        <span>Experience</span>
+                    </div>
+                    <div class="section-item" data-section="skills">
+                        <i data-lucide="code"></i>
+                        <span>Skills</span>
+                    </div>
+                    <div class="section-item" data-section="projects">
+                        <i data-lucide="folder"></i>
+                        <span>Projects</span>
+                    </div>
+                    <div class="section-item" data-section="certifications">
+                        <i data-lucide="award"></i>
+                        <span>Certifications</span>
+                    </div>
+                    <div class="section-item" data-section="publications">
+                        <i data-lucide="file-text"></i>
+                        <span>Publications</span>
+                    </div>
+                    <div class="section-item" data-section="languages">
+                        <i data-lucide="globe"></i>
+                        <span>Languages</span>
+                    </div>
+                    <div class="section-item" data-section="social">
+                        <i data-lucide="share-2"></i>
+                        <span>Social Links</span>
+                    </div>
+                    <div class="section-item" data-section="portfolio">
+                        <i data-lucide="image"></i>
+                        <span>Portfolio</span>
+                    </div>
+                </div>
+
+                <div class="template-info">
+                    <h4>Current Template</h4>
+                    <div class="selected-template" id="selected-template">
+                        <img src="/template-images/modern.png" alt="Modern">
+                        <span>Modern Professional</span>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" id="change-template-btn">
+                        Change Template
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main editor area -->
+            <main class="builder-editor">
+                <div id="section-editor">
+                    <!-- Section content will be loaded here -->
+                </div>
+            </main>
+
+            <!-- Right sidebar with tips -->
+            <aside class="builder-tips">
+                <h3>Tips</h3>
+                <div id="section-tips" class="tips-content">
+                    <!-- Dynamic tips based on section -->
+                </div>
+                
+                <div class="progress-tracker">
+                    <h4>Completion Progress</h4>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <span id="completed-sections">0</span>/<span id="total-sections">10</span> sections completed
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Preview Modal -->
+    <div class="modal" id="preview-modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2>Preview Resume</h2>
+                <button class="close-btn" onclick="closePreview()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <iframe id="preview-frame" class="preview-frame"></iframe>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closePreview()">Close</button>
+                <button class="btn btn-primary" onclick="exportResume()">Export</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal" id="export-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Export Resume</h2>
+                <button class="close-btn" onclick="closeExportModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <div class="export-option" onclick="exportAs('pdf')">
+                        <i data-lucide="file-text"></i>
+                        <div>
+                            <h4>PDF Document</h4>
+                            <p>Best for printing and sharing</p>
+                        </div>
+                    </div>
+                    <div class="export-option" onclick="exportAs('docx')">
+                        <i data-lucide="file"></i>
+                        <div>
+                            <h4>Word Document</h4>
+                            <p>Editable format</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="/js/builder/builderController.js"></script>
+</body>
+</html>

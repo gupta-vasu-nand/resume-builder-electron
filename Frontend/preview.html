@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Preview</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/preview.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="preview-container">
+        <header class="preview-header">
+            <button class="btn btn-secondary" onclick="window.close()">
+                <i data-lucide="x"></i>
+                Close Preview
+            </button>
+            <div class="preview-controls">
+                <button class="btn btn-secondary" id="zoom-out">
+                    <i data-lucide="zoom-out"></i>
+                </button>
+                <span id="zoom-level">100%</span>
+                <button class="btn btn-secondary" id="zoom-in">
+                    <i data-lucide="zoom-in"></i>
+                </button>
+                <button class="btn btn-primary" id="print-preview">
+                    <i data-lucide="printer"></i>
+                    Print
+                </button>
+                <button class="btn btn-primary" id="download-preview">
+                    <i data-lucide="download"></i>
+                    Download PDF
+                </button>
+            </div>
+        </header>
+
+        <div class="preview-content">
+            <div class="preview-wrapper" id="preview-wrapper">
+                <iframe id="resume-frame" class="resume-frame"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="/js/preview/previewRenderer.js"></script>
+</body>
+</html>

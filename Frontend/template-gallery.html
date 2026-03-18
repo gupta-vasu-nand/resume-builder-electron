@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template Gallery - Resume Builder</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/templates.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="file-text" class="logo-icon"></i>
+                    <span class="logo-text">ResumeBuilder Pro</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="/" class="menu-item">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/builder.html" class="menu-item">
+                    <i data-lucide="edit"></i>
+                    <span>Create New</span>
+                </a>
+                <a href="/template-gallery.html" class="menu-item active">
+                    <i data-lucide="palette"></i>
+                    <span>Templates</span>
+                </a>
+                <a href="#" class="menu-item" id="my-resumes">
+                    <i data-lucide="folder"></i>
+                    <span>My Resumes</span>
+                </a>
+                <a href="#" class="menu-item" id="exports">
+                    <i data-lucide="download"></i>
+                    <span>Exports</span>
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i data-lucide="user"></i>
+                    <span>Local User</span>
+                </div>
+                <button class="settings-btn" id="settings-btn">
+                    <i data-lucide="settings"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 class="page-title">Template Gallery</h1>
+                <div class="header-actions">
+                    <div class="template-filter">
+                        <select id="category-filter">
+                            <option value="all">All Categories</option>
+                            <option value="resume">Resumes</option>
+                            <option value="cv">CVs</option>
+                            <option value="portfolio">Portfolios</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" id="import-template">
+                        <i data-lucide="upload"></i>
+                        Import Template
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- Template Grid -->
+                <div class="templates-grid" id="templates-grid">
+                    <!-- Templates will be loaded here -->
+                </div>
+
+                <!-- Template Details Modal -->
+                <div class="modal" id="template-detail-modal">
+                    <div class="modal-content modal-lg">
+                        <div class="modal-header">
+                            <h2 id="modal-template-name">Template Name</h2>
+                            <button class="close-btn" onclick="closeTemplateModal()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="template-detail-layout">
+                                <div class="template-preview-large">
+                                    <img id="modal-template-image" src="" alt="Template Preview">
+                                </div>
+                                <div class="template-info-panel">
+                                    <div class="template-meta">
+                                        <span class="badge" id="modal-template-category"></span>
+                                        <span class="badge" id="modal-template-default"></span>
+                                    </div>
+                                    <p class="template-description" id="modal-template-description"></p>
+                                    
+                                    <h4>Features</h4>
+                                    <ul class="template-features" id="modal-template-features">
+                                        <li>Clean, professional design</li>
+                                        <li>ATS-friendly layout</li>
+                                        <li>Print optimized</li>
+                                        <li>Customizable colors</li>
+                                    </ul>
+
+                                    <div class="template-actions">
+                                        <button class="btn btn-primary btn-large" onclick="useTemplate()">
+                                            Use This Template
+                                        </button>
+                                        <button class="btn btn-secondary btn-large" onclick="previewTemplate()">
+                                            Live Preview
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Import Template Modal -->
+                <div class="modal" id="import-modal">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h2>Import Template</h2>
+                            <button class="close-btn" onclick="closeImportModal()">&times;</button>
+                        </div>
+                        <div class="modal-body">
+                            <form id="import-form">
+                                <div class="form-group">
+                                    <label for="template-name">Template Name</label>
+                                    <input type="text" id="template-name" placeholder="e.g., My Custom Template" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="template-category">Category</label>
+                                    <select id="template-category" required>
+                                        <option value="resume">Resume</option>
+                                        <option value="cv">CV</option>
+                                        <option value="portfolio">Portfolio</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="template-file">Template File (HTML/Mustache)</label>
+                                    <input type="file" id="template-file" accept=".html,.mustache" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="template-preview">Preview Image (Optional)</label>
+                                    <input type="file" id="template-preview" accept="image/*">
+                                    <small>Recommended size: 400x500px</small>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button class="btn btn-secondary" onclick="closeImportModal()">Cancel</button>
+                            <button class="btn btn-primary" onclick="importTemplate()">Import</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="/js/templates/gallery.js"></script>
+</body>
+</html>

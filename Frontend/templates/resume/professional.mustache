@@ -1,0 +1,288 @@
+<!-- name: Executive Professional -->
+<!-- description: A sophisticated template for executive-level professionals -->
+<!-- tags: executive, professional, corporate -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: white;
+        }
+        
+        .resume {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2.5rem;
+        }
+        
+        .header {
+            border-bottom: 3px solid {{template.primaryColor}};
+            padding-bottom: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .name {
+            font-size: 2.8rem;
+            font-weight: 300;
+            color: #1a202c;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .title {
+            font-size: 1.2rem;
+            color: {{template.primaryColor}};
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+        
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            color: #718096;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: {{template.primaryColor}};
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 0.5rem;
+        }
+        
+        .experience-item, .education-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.5rem;
+        }
+        
+        .item-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1a202c;
+        }
+        
+        .item-subtitle {
+            color: {{template.primaryColor}};
+            font-style: italic;
+        }
+        
+        .item-date {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .achievements {
+            list-style: none;
+            padding-left: 1.2rem;
+        }
+        
+        .achievements li {
+            margin-bottom: 0.35rem;
+            position: relative;
+        }
+        
+        .achievements li:before {
+            content: "—";
+            color: {{template.primaryColor}};
+            position: absolute;
+            left: -1.2rem;
+        }
+        
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        
+        .skill-category {
+            margin-bottom: 1rem;
+        }
+        
+        .skill-category-title {
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .skill-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-tag {
+            background: #f7fafc;
+            color: #4a5568;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.85rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="resume">
+        {{#personalInfo}}
+        <div class="header">
+            <h1 class="name">{{fullName}}</h1>
+            {{#title}}
+            <div class="title">{{title}}</div>
+            {{/title}}
+            
+            <div class="contact-bar">
+                {{#email}}<span>✉️ {{email}}</span>{{/email}}
+                {{#phone}}<span>📱 {{phone}}</span>{{/phone}}
+                {{#city}}{{#country}}<span>📍 {{city}}, {{country}}</span>{{/country}}{{/city}}
+            </div>
+        </div>
+        {{/personalInfo}}
+        
+        {{#personalInfo.summary}}
+        <div class="section">
+            <h2 class="section-title">Executive Summary</h2>
+            <p style="color: #4a5568;">{{personalInfo.summary}}</p>
+        </div>
+        {{/personalInfo.summary}}
+        
+        <div class="two-column">
+            <div class="left-column">
+                {{#hasExperience}}
+                <div class="section">
+                    <h2 class="section-title">Experience</h2>
+                    {{#experience}}
+                    <div class="experience-item">
+                        <div class="item-header">
+                            <span class="item-title">{{position}}</span>
+                            <span class="item-date">{{dateRange}}</span>
+                        </div>
+                        <div class="item-subtitle">{{company}}</div>
+                        {{#description}}
+                        <p style="margin: 0.5rem 0; color: #4a5568;">{{description}}</p>
+                        {{/description}}
+                        {{#achievements}}
+                        <ul class="achievements">
+                            {{#.}}
+                            <li>{{.}}</li>
+                            {{/.}}
+                        </ul>
+                        {{/achievements}}
+                    </div>
+                    {{/experience}}
+                </div>
+                {{/hasExperience}}
+                
+                {{#hasEducation}}
+                <div class="section">
+                    <h2 class="section-title">Education</h2>
+                    {{#education}}
+                    <div class="education-item">
+                        <div class="item-header">
+                            <span class="item-title">{{degree}}</span>
+                            <span class="item-date">{{dateRange}}</span>
+                        </div>
+                        <div class="item-subtitle">{{institution}}</div>
+                        {{#description}}
+                        <p style="margin-top: 0.25rem; color: #4a5568;">{{description}}</p>
+                        {{/description}}
+                    </div>
+                    {{/education}}
+                </div>
+                {{/hasEducation}}
+            </div>
+            
+            <div class="right-column">
+                {{#hasSkills}}
+                <div class="section">
+                    <h2 class="section-title">Core Competencies</h2>
+                    {{#skills}}
+                    <div class="skill-category">
+                        <div class="skill-category-title">{{category}}</div>
+                        <div class="skill-items">
+                            {{#items}}
+                            <span class="skill-tag">{{.}}</span>
+                            {{/items}}
+                        </div>
+                    </div>
+                    {{/skills}}
+                </div>
+                {{/hasSkills}}
+                
+                {{#hasProjects}}
+                <div class="section">
+                    <h2 class="section-title">Key Projects</h2>
+                    {{#projects}}
+                    <div class="experience-item">
+                        <div class="item-header">
+                            <span class="item-title">{{name}}</span>
+                        </div>
+                        <div class="item-subtitle">{{role}}</div>
+                        <p style="margin: 0.5rem 0; color: #4a5568;">{{description}}</p>
+                        {{#technologies}}
+                        <div class="skill-items" style="margin-top: 0.5rem;">
+                            {{#.}}
+                            <span class="skill-tag">{{.}}</span>
+                            {{/.}}
+                        </div>
+                        {{/technologies}}
+                    </div>
+                    {{/projects}}
+                </div>
+                {{/hasProjects}}
+                
+                {{#hasLanguages}}
+                <div class="section">
+                    <h2 class="section-title">Languages</h2>
+                    {{#languages}}
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                        <span style="font-weight: 500;">{{name}}</span>
+                        <span style="color: #718096;">{{proficiency}}</span>
+                    </div>
+                    {{/languages}}
+                </div>
+                {{/hasLanguages}}
+                
+                {{#hasCertifications}}
+                <div class="section">
+                    <h2 class="section-title">Certifications</h2>
+                    {{#certifications}}
+                    <div style="margin-bottom: 0.75rem;">
+                        <div style="font-weight: 600;">{{name}}</div>
+                        <div style="color: #718096; font-size: 0.9rem;">{{organization}} • {{issueDate}}</div>
+                    </div>
+                    {{/certifications}}
+                </div>
+                {{/hasCertifications}}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

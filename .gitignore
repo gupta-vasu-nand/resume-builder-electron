@@ -1,0 +1,8 @@
+/node_modules
+/exports
+/logs
+/uploads
+.env
+.env.local
+.env.development
+.env.production

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder Pro</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/layout.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i data-lucide="file-text" class="logo-icon"></i>
+                    <span class="logo-text">ResumeBuilder Pro</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-menu">
+                <a href="/" class="menu-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/builder.html" class="menu-item">
+                    <i data-lucide="edit"></i>
+                    <span>Create New</span>
+                </a>
+                <a href="/template-gallery.html" class="menu-item">
+                    <i data-lucide="palette"></i>
+                    <span>Templates</span>
+                </a>
+                <a href="#" class="menu-item" id="my-resumes">
+                    <i data-lucide="folder"></i>
+                    <span>My Resumes</span>
+                </a>
+                <a href="#" class="menu-item" id="exports">
+                    <i data-lucide="download"></i>
+                    <span>Exports</span>
+                </a>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <i data-lucide="user"></i>
+                    <span>Local User</span>
+                </div>
+                <button class="settings-btn" id="settings-btn">
+                    <i data-lucide="settings"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 class="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="new-resume-btn">
+                        <i data-lucide="plus"></i>
+                        New Resume
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="file-text"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Total Resumes</span>
+                            <span class="stat-value" id="total-resumes">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="download"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Exports</span>
+                            <span class="stat-value" id="total-exports">0</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="clock"></i>
+                        </div>
+                        <div class="stat-details">
+                            <span class="stat-label">Last Edited</span>
+                            <span class="stat-value" id="last-edited">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Resumes -->
+                <section class="recent-section">
+                    <h2>Recent Resumes</h2>
+                    <div class="resumes-grid" id="recent-resumes">
+                        <!-- Resumes will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Quick Start -->
+                <section class="quick-start">
+                    <h2>Quick Start</h2>
+                    <div class="templates-preview">
+                        <div class="template-card" data-template="modern">
+                            <img src="/template-images/modern.png" alt="Modern Template">
+                            <span>Modern</span>
+                        </div>
+                        <div class="template-card" data-template="professional">
+                            <img src="/template-images/professional.png" alt="Professional Template">
+                            <span>Professional</span>
+                        </div>
+                        <div class="template-card" data-template="creative">
+                            <img src="/template-images/creative.png" alt="Creative Template">
+                            <span>Creative</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="new-resume-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create New Resume</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="new-resume-form">
+                    <div class="form-group">
+                        <label for="resume-name">Resume Name</label>
+                        <input type="text" id="resume-name" placeholder="e.g., Software Engineer Resume" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="document-type">Document Type</label>
+                        <select id="document-type">
+                            <option value="resume">Resume</option>
+                            <option value="cv">CV</option>
+                            <option value="portfolio">Portfolio</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Select Template</label>
+                        <div class="template-options" id="template-options">
+                            <!-- Templates will be loaded here -->
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="createNewResume()">Create</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="/js/core/app.js"></script>
+</body>
+</html>
